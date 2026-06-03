@@ -1,0 +1,53 @@
+{% extends "print/base.html" %}
+{# Печатная форма Г.3 — Ведомость проектных решений (3.2.3, 3.3.6.3) #}
+
+{% block content %}
+<h1 class="doc-title">Ведомость проектных решений</h1>
+<div class="doc-meta">
+    {{ data.project_name }} · Заказчик: {{ data.customer_name }}
+</div>
+
+<table class="data">
+    <thead>
+        <tr>
+            <th style="width: 4%">№</th>
+            <th style="width: 17%">Проектный раздел</th>
+            <th style="width: 33%">Проектное решение</th>
+            <th style="width: 17%">Ответственный исполнитель</th>
+            <th style="width: 12%">Статус согласования</th>
+            <th style="width: 17%">Примечание</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if data.rows %}
+            {% for row in data.rows %}
+            <tr>
+                <td style="text-align: center">{{ loop.index }}</td>
+                <td>{{ row.section_name }}</td>
+                <td>{{ row.decision_text }}</td>
+                <td>{{ row.full_name|or_dash }}</td>
+                <td>{{ row.status_name|or_dash }}</td>
+                <td>{{ row.notes|or_dash }}</td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr><td colspan="6" style="text-align: center; color: #9ca3af; padding: 16px">Нет строк</td></tr>
+        {% endif %}
+    </tbody>
+</table>
+
+<table class="signatures">
+    <tr>
+        <td>
+            <div class="role">Главный инженер проекта</div>
+            <div class="line"></div>
+            <div class="name">{{ data.chief_engineer_name|or_dash }}</div>
+        </td>
+        <td>
+            <div class="role">Руководитель проекта</div>
+            <div class="line"></div>
+            <div class="name">{{ data.project_manager_name|or_dash }}</div>
+        </td>
+    </tr>
+</table>
+{% endblock %}

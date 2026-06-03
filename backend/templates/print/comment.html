@@ -1,0 +1,55 @@
+{% extends "print/base.html" %}
+{# Печатная форма Г.4 — Сводная ведомость устранения замечаний (3.2.4, 3.3.6.4) #}
+
+{% block content %}
+<h1 class="doc-title">Сводная ведомость устранения замечаний</h1>
+<div class="doc-meta">
+    {{ data.project_name }} · Заказчик: {{ data.customer_name }}
+</div>
+
+<table class="data">
+    <thead>
+        <tr>
+            <th style="width: 4%">№</th>
+            <th style="width: 13%">Источник</th>
+            <th style="width: 29%">Текст замечания</th>
+            <th style="width: 17%">Ответственный исполнитель</th>
+            <th style="width: 11%">Срок устранения</th>
+            <th style="width: 14%">Статус</th>
+            <th style="width: 12%">Дата закрытия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if data.rows %}
+            {% for row in data.rows %}
+            <tr>
+                <td style="text-align: center">{{ loop.index }}</td>
+                <td>{{ row.comment_source|comment_source }}</td>
+                <td>{{ row.comment_text }}</td>
+                <td>{{ row.full_name|or_dash }}</td>
+                <td>{{ row.deadline_date|fmt_date|or_dash }}</td>
+                <td>{{ row.status_name }}</td>
+                <td>{{ row.close_date|fmt_date|or_dash }}</td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr><td colspan="7" style="text-align: center; color: #9ca3af; padding: 16px">Нет замечаний</td></tr>
+        {% endif %}
+    </tbody>
+</table>
+
+<table class="signatures">
+    <tr>
+        <td>
+            <div class="role">Главный инженер проекта</div>
+            <div class="line"></div>
+            <div class="name">{{ data.chief_engineer_name|or_dash }}</div>
+        </td>
+        <td>
+            <div class="role">Руководитель проекта</div>
+            <div class="line"></div>
+            <div class="name">{{ data.project_manager_name|or_dash }}</div>
+        </td>
+    </tr>
+</table>
+{% endblock %}

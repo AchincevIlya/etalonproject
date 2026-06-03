@@ -1,0 +1,153 @@
+{# Базовый шаблон для всех печатных форм Г.1-Г.4.
+   Используется WeasyPrint, поэтому CSS должен быть встроенным. #}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ doc_title|default('Документ') }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1.5cm 1.5cm 2cm 1.5cm;
+            @bottom-right {
+                content: "Стр. " counter(page) " из " counter(pages);
+                font-size: 9pt;
+                color: #666;
+            }
+        }
+        body {
+            font-family: "DejaVu Sans", "Liberation Sans", sans-serif;
+            font-size: 10pt;
+            color: #1f2937;
+            line-height: 1.35;
+        }
+        .header {
+            border-bottom: 2px solid #1e3a8a;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+        .header .org {
+            font-size: 8pt;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #6b7280;
+        }
+        .header .org-name {
+            font-size: 12pt;
+            font-weight: bold;
+            color: #1f2937;
+            margin-top: 2px;
+        }
+        h1.doc-title {
+            text-align: center;
+            font-size: 14pt;
+            font-weight: bold;
+            margin: 18px 0 4px 0;
+        }
+        .doc-meta {
+            text-align: center;
+            font-size: 9pt;
+            color: #6b7280;
+            margin-bottom: 16px;
+        }
+        table.kv {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+        table.kv td {
+            padding: 5px 8px;
+            border-bottom: 1px solid #d1d5db;
+            vertical-align: top;
+        }
+        table.kv td.k {
+            color: #6b7280;
+            width: 35%;
+        }
+        table.kv td.v {
+            font-weight: 500;
+        }
+        table.data {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 6px 0;
+            font-size: 9pt;
+        }
+        table.data th {
+            background: #e5e7eb;
+            color: #374151;
+            text-align: left;
+            padding: 5px 6px;
+            border: 1px solid #9ca3af;
+            font-weight: 600;
+        }
+        table.data td {
+            padding: 4px 6px;
+            border: 1px solid #d1d5db;
+            vertical-align: top;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        table.data tr:nth-child(even) td {
+            background: #f9fafb;
+        }
+        /* Запрет разрыва строки таблицы между страницами */
+        table.data tr {
+            page-break-inside: avoid;
+        }
+        /* Повтор заголовка таблицы на каждой странице */
+        table.data thead {
+            display: table-header-group;
+        }
+        .field-block {
+            margin-bottom: 10px;
+        }
+        .field-block .label {
+            font-size: 8pt;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #6b7280;
+            margin-bottom: 3px;
+        }
+        .field-block .text {
+            border: 1px solid #d1d5db;
+            padding: 6px 8px;
+            background: #fff;
+            min-height: 20px;
+            white-space: pre-line;
+        }
+        .signatures {
+            margin-top: 35px;
+            width: 100%;
+        }
+        .signatures td {
+            width: 50%;
+            padding: 0 10px;
+            vertical-align: top;
+        }
+        .signatures .role {
+            font-size: 8pt;
+            color: #6b7280;
+            margin-bottom: 28px;
+        }
+        .signatures .line {
+            border-bottom: 1px solid #6b7280;
+            height: 1px;
+            margin-bottom: 3px;
+        }
+        .signatures .name {
+            font-size: 9pt;
+        }
+        .empty {
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="org">Подсистема управления проектированием АСУ</div>
+        <div class="org-name">ООО «ЭталонПроект»</div>
+    </div>
+    {% block content %}{% endblock %}
+</body>
+</html>

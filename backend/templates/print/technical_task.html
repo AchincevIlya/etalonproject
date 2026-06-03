@@ -1,0 +1,46 @@
+{% extends "print/base.html" %}
+{# Печатная форма Г.1 — Техническое задание на проектирование (3.2.1, 3.3.6.1) #}
+
+{% block content %}
+<h1 class="doc-title">Техническое задание на проектирование</h1>
+<div class="doc-meta">
+    № {{ data.task_number }} от {{ data.task_date|fmt_date }}
+</div>
+
+<table class="kv">
+    <tr><td class="k">Наименование проекта</td><td class="v">{{ data.project_name }}</td></tr>
+    <tr><td class="k">Заказчик</td><td class="v">{{ data.customer_name }}</td></tr>
+    <tr><td class="k">Срок проектирования</td><td class="v">{{ data.design_deadline|fmt_date|or_dash }}</td></tr>
+    <tr><td class="k">Статус документа</td><td class="v">{{ data.status_name|or_dash }}</td></tr>
+</table>
+
+<div class="field-block">
+    <div class="label">Основные параметры объекта</div>
+    <div class="text">{{ data.object_parameters|or_dash }}</div>
+</div>
+
+<div class="field-block">
+    <div class="label">Инженерные требования</div>
+    <div class="text">{{ data.engineering_requirements|or_dash }}</div>
+</div>
+
+<div class="field-block">
+    <div class="label">Особые условия</div>
+    <div class="text">{{ data.special_conditions|or_dash }}</div>
+</div>
+
+<table class="signatures">
+    <tr>
+        <td>
+            <div class="role">Главный инженер проекта</div>
+            <div class="line"></div>
+            <div class="name">{{ data.chief_engineer_name|or_dash }}</div>
+        </td>
+        <td>
+            <div class="role">Руководитель проекта</div>
+            <div class="line"></div>
+            <div class="name">{{ data.project_manager_name|or_dash }}</div>
+        </td>
+    </tr>
+</table>
+{% endblock %}

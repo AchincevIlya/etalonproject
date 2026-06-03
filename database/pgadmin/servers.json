@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "EtalonProject DB",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "etalon_db",
+      "Username": "etalon",
+      "SSLMode": "prefer"
+    }
+  }
+}

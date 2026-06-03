@@ -1,0 +1,56 @@
+{% extends "print/base.html" %}
+{# Печатная форма Г.2 — Календарный план проектных работ (3.2.2, 3.3.6.2) #}
+
+{% block content %}
+<h1 class="doc-title">Календарный план проектных работ</h1>
+<div class="doc-meta">
+    {{ data.project_name }} · Заказчик: {{ data.customer_name }}<br>
+    Срок проектирования: {{ data.design_start_date|fmt_date|or_dash }} — {{ data.design_end_date|fmt_date|or_dash }}
+</div>
+
+<table class="data">
+    <thead>
+        <tr>
+            <th style="width: 4%">№</th>
+            <th style="width: 24%">Проектный раздел</th>
+            <th style="width: 21%">Ответственный исполнитель</th>
+            <th style="width: 12%">Дата начала</th>
+            <th style="width: 12%">Дата окончания</th>
+            <th style="width: 9%">Длит., дн</th>
+            <th style="width: 18%">Статус выполнения</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if data.rows %}
+            {% for row in data.rows %}
+            <tr>
+                <td style="text-align: center">{{ loop.index }}</td>
+                <td>{{ row.section_name }}</td>
+                <td>{{ row.full_name|or_dash }}</td>
+                <td>{{ row.start_date|fmt_date|or_dash }}</td>
+                <td>{{ row.end_date|fmt_date|or_dash }}</td>
+                <td style="text-align: center">{{ row.duration_days|or_dash }}</td>
+                <td>{{ row.status_name }}</td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr><td colspan="7" style="text-align: center; color: #9ca3af; padding: 16px">Нет строк</td></tr>
+        {% endif %}
+    </tbody>
+</table>
+
+<table class="signatures">
+    <tr>
+        <td>
+            <div class="role">Главный инженер проекта</div>
+            <div class="line"></div>
+            <div class="name">{{ data.chief_engineer_name|or_dash }}</div>
+        </td>
+        <td>
+            <div class="role">Руководитель проекта</div>
+            <div class="line"></div>
+            <div class="name">{{ data.project_manager_name|or_dash }}</div>
+        </td>
+    </tr>
+</table>
+{% endblock %}
